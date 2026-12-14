@@ -1,0 +1,26 @@
+:root{--bg:#080808;--bg2:#101010;--surface:#171717;--red:#D71920;--red2:#A90F18;--text:#fff;--muted:#A3A3A3;--line:#292929;--pad:clamp(20px,5vw,72px);--display:'Big Shoulders Display',Impact,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Manrope,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}p{color:var(--muted)}ul{list-style:none}
+h1,h2,h3,.brand{font-family:var(--display);line-height:1;font-weight:800}
+h1{font-size:clamp(3.2rem,9vw,7.5rem);text-transform:uppercase}
+h2{font-size:clamp(2rem,4vw,3.2rem)}h2::after{content:'';display:block;width:44px;height:2px;background:var(--red);margin-top:14px}
+h3{font-size:1.5rem;font-weight:600}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:var(--red2);padding:8px}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:12px 26px;border-radius:2px;font-weight:700}
+.btn:hover{background:var(--red2)}
+.btn.ghost{background:transparent;border:1px solid #fff}.btn.ghost:hover{background:#fff;color:var(--bg)}
+.text-link{font-weight:700;border-bottom:1px solid var(--red);font-size:.9rem}
+.rating{border:1px solid var(--muted);padding:0 6px;font-size:.75rem}
+.nav{display:flex;align-items:center;gap:48px;height:76px;padding:0 var(--pad);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.brand{font-size:2rem;letter-spacing:.04em}.brand b{color:var(--red)}
+.nav nav{display:flex;align-items:center;gap:32px;flex:1}.nav .push{margin-left:auto}
+.nav a:not(.btn,.brand){padding:6px 0;border-bottom:2px solid transparent;color:var(--muted)}
+.nav a:not(.btn,.brand):hover{color:#fff}.nav a.active:not(.btn){color:#fff;border-color:var(--red)}
+.menu{display:none;margin-left:auto;background:none;border:0;color:#fff;cursor:pointer}
+footer{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding:64px var(--pad);border-top:1px solid var(--line);background:var(--bg2)}
+footer h4{margin-bottom:12px}footer a{display:block;color:var(--muted)}footer a.brand{color:#fff;margin-bottom:12px}
+@media(max-width:760px){
+.menu{display:block}.nav nav{display:none;position:absolute;left:0;right:0;top:76px;flex-direction:column;align-items:flex-start;background:var(--bg2);padding:24px var(--pad);border-bottom:1px solid var(--line)}
+.nav nav.open{display:flex}.nav .push{margin-left:0}footer{grid-template-columns:1fr 1fr}}
